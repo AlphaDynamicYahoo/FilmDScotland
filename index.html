@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FilmD Scotland — Video Production</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #F5C000;
+      --black: #0D0D0D;
+      --surface: #161616;
+      --surface2: #1E1E1E;
+      --white: #F0EDE8;
+      --mid: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4vw;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,192,0,0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+
+    /* SVG aperture mark */
+    .aperture {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-wordmark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .nav-wordmark span { color: var(--yellow); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--yellow); }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--black) !important;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: #ffd740 !important; color: var(--black) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 4vw 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* film grain */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* diagonal yellow bar — signature element */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 3px;
+      height: 130%;
+      background: var(--yellow);
+      transform: rotate(12deg);
+      transform-origin: top right;
+      opacity: 0.25;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: clipIn 0.1s 0.2s forwards;
+    }
+
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 13vw, 12rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      max-width: 14ch;
+      position: relative;
+    }
+
+    .hero-headline .line {
+      display: block;
+      clip-path: inset(0 100% 0 0);
+      animation: revealLine 0s forwards;
+    }
+
+    .hero-headline .line:nth-child(1) { animation-duration: 0s; animation-delay: 0.35s; }
+    .hero-headline .line:nth-child(2) { animation-duration: 0s; animation-delay: 0.45s; }
+    .hero-headline .line:nth-child(3) { animation-duration: 0s; animation-delay: 0.55s; color: var(--yellow); }
+
+    @keyframes revealLine {
+      to { clip-path: inset(0 0% 0 0); }
+    }
+
+    @keyframes clipIn {
+      to { opacity: 1; }
+    }
+
+    .hero-sub {
+      margin-top: 2.5rem;
+      max-width: 46ch;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #aaa;
+      opacity: 0;
+      animation: clipIn 0.4s 0.8s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: clipIn 0.4s 1s forwards;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0.85rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: #ffd740; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 4vw;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      opacity: 0;
+      animation: clipIn 0.4s 1.4s forwards;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--yellow);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 4vw; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #aaa;
+      max-width: 56ch;
+    }
+
+    /* ── VERTICALS ── */
+    .verticals { background: var(--surface); }
+
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      margin-top: 4rem;
+      background: rgba(245,192,0,0.08);
+    }
+
+    .vertical-card {
+      background: var(--surface2);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+
+    .vertical-card:hover { background: #222; }
+
+    .vertical-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--yellow);
+      transition: height 0.3s ease;
+    }
+
+    .vertical-card:hover::before { height: 100%; }
+
+    .vertical-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .vertical-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+
+    .vertical-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #888;
+    }
+
+    /* ── DRONE ── */
+    .drone-section {
+      background: var(--yellow);
+      color: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .drone-section .section-label { color: rgba(0,0,0,0.5); }
+    .drone-section .section-title { color: var(--black); }
+    .drone-section .section-body { color: rgba(0,0,0,0.65); max-width: 48ch; }
+
+    .drone-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .drone-badge {
+      width: 220px;
+      height: 220px;
+      border: 3px solid var(--black);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.3rem;
+      position: relative;
+    }
+
+    .drone-badge::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(0,0,0,0.2);
+      border-radius: 50%;
+    }
+
+    .drone-badge-top {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.6;
+    }
+
+    .drone-badge-main {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+
+    .drone-badge-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+
+    /* ── PROCESS ── */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .step {
+      border-top: 1px solid rgba(245,192,0,0.3);
+      padding-top: 1.5rem;
+    }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: rgba(245,192,0,0.2);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #888;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .contact-section .section-title { font-size: clamp(3rem, 8vw, 7rem); }
+
+    .contact-detail {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .contact-detail a {
+      color: var(--yellow);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+
+    .contact-detail a:hover { opacity: 0.7; }
+
+    .contact-detail .location {
+      color: var(--mid);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4vw;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--mid);
+    }
+
+    footer a { color: var(--mid); text-decoration: none; }
+    footer a:hover { color: var(--yellow); }
+
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-headline .line,
+      .hero-eyebrow,
+      .hero-sub,
+      .hero-actions,
+      .scroll-hint { animation: none; clip-path: none; opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+
+      .drone-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .drone-visual { order: -1; }
+
+      section { padding: 5rem 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <svg class="aperture" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="#F5C000" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="7" stroke="#F5C000" stroke-width="1.5"/>
+        <line x1="20" y1="2" x2="14" y2="13" stroke="#F5C000" stroke-width="1.5"/>
+        <line x1="38" y1="20" x2="26" y2="16" stroke="#F5C000" stroke-width="1.5"/>
+        <line x1="29" y1="36" x2="23" y2="25" stroke="#F5C000" stroke-width="1.5"/>
+        <line x1="11" y1="36" x2="17" y2="25" stroke="#F5C000" stroke-width="1.5"/>
+        <line x1="2" y1="20" x2="14" y2="24" stroke="#F5C000" stroke-width="1.5"/>
+        <line x1="11" y1="4" x2="17" y2="15" stroke="#F5C000" stroke-width="1.5"/>
+      </svg>
+      <span class="nav-wordmark">FILMD <span>SCOTLAND</span></span>
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#drone">Drone</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Scottish Video Production</p>
+    <h1 class="hero-headline">
+      <span class="line">WE MAKE</span>
+      <span class="line">VIDEO THAT</span>
+      <span class="line">WORKS.</span>
+    </h1>
+    <p class="hero-sub">
+      Cinematic production for businesses that want to stand out. 
+      Food, fitness, property — if it moves, we film it. 
+      If it flies, we're already up there.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a project</a>
+      <a href="#services" class="btn-ghost">See what we do</a>
+    </div>
+    <span class="scroll-hint">Scroll to explore</span>
+  </section>
+
+  <!-- VERTICALS -->
+  <section class="verticals" id="services">
+    <p class="section-label">What we do</p>
+    <h2 class="section-title">THREE INDUSTRIES.<br>ONE STANDARD.</h2>
+    <p class="section-body">We specialise where it counts — so every frame we deliver is built on real industry knowledge, not guesswork.</p>
+
+    <div class="verticals-grid">
+      <div class="vertical-card">
+        <span class="vertical-icon">🍽</span>
+        <h3 class="vertical-name">Food & Hospitality</h3>
+        <p class="vertical-desc">Menus that make mouths water. Atmospheres that fill tables. From hero dish shots to full brand films for restaurants, hotels, and producers.</p>
+      </div>
+      <div class="vertical-card">
+        <span class="vertical-icon">🏋️</span>
+        <h3 class="vertical-name">Fitness & Sport</h3>
+        <p class="vertical-desc">High-energy content for gyms, clubs, coaches, and events. We know the difference between a workout and a performance — and we shoot both.</p>
+      </div>
+      <div class="vertical-card">
+        <span class="vertical-icon">🏠</span>
+        <h3 class="vertical-name">Property & Development</h3>
+        <p class="vertical-desc">Estate agents and developers who want buyers to feel the space before they walk through the door. Ground-level and aerial — we cover it all.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRONE -->
+  <section class="drone-section" id="drone">
+    <div>
+      <p class="section-label">Aerial Production</p>
+      <h2 class="section-title">LICENSED TO FLY.</h2>
+      <p class="section-body">
+        CAA licensed drone operations — not an afterthought, not subcontracted. 
+        We own the sky as well as the shoot, which means faster turnarounds, 
+        tighter creative control, and footage that actually matches your ground-level content.
+      </p>
+      <br/><br/>
+      <a href="#contact" class="btn-primary" style="background: var(--black); color: var(--yellow);">Book a drone shoot</a>
+    </div>
+    <div class="drone-visual">
+      <div class="drone-badge">
+        <span class="drone-badge-top">CAA Licensed</span>
+        <span class="drone-badge-main">DRONE<br>OPERATOR</span>
+        <span class="drone-badge-sub">Certified · Insured</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">FROM BRIEF<br>TO BROADCAST.</h2>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery</div>
+        <p class="step-desc">We talk. You tell us what the video needs to do — we tell you how to make it do that. No briefs wasted.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Pre-Production</div>
+        <p class="step-desc">Shot lists, locations, scheduling. Everything planned so shoot day is calm and efficient.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Production</div>
+        <p class="step-desc">We show up, we shoot, we get it right. Ground, aerial — whatever the project needs.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Delivery</div>
+        <p class="step-desc">Edited, graded, and formatted for wherever you're publishing — social, web, broadcast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <p class="section-label">Let's talk</p>
+    <h2 class="section-title">READY<br>WHEN YOU ARE.</h2>
+    <div class="contact-detail">
+      <a href="mailto:hello@filmdscotland.co.uk">hello@filmdscotland.co.uk</a>
+      <span class="location">📍 Scotland, UK</span>
+      <br/>
+      <a href="#contact" class="btn-primary" style="margin-top:1rem;">Start a project</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 FilmD Scotland. All rights reserved.</span>
+    <span>filmdscotland.co.uk</span>
+  </footer>
+
+  <script>
+    // Film-slate hero animation — text cuts in hard on a frame, no ease
+    document.querySelectorAll('.hero-headline .line').forEach((el, i) => {
+      el.style.animationDuration = '0s';
+      el.style.animationDelay = (0.35 + i * 0.1) + 's';
+      el.style.animationFillMode = 'forwards';
+    });
+  </script>
+
+</body>
+</html>
